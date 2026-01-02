@@ -155,7 +155,7 @@ class Response
 
     }
 
-    final public static function error(?Base $data = null, int $httpCode = null): Response
+    final public static function error(?Base $data = null, ?int $httpCode = null): Response
     {
 
         if ($httpCode !== null && ($httpCode < 400 || $httpCode >= 600)) {
