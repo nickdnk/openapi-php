@@ -5,7 +5,7 @@ namespace nickdnk\OpenAPI\Types;
 
 use JetBrains\PhpStorm\Pure;
 
-class Property
+readonly class Property
 {
 
     private Base $schema;

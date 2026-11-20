@@ -37,6 +37,7 @@ class AnyOf extends Base
         throw new InvalidArgumentException('Index ' . $index . ' not defined on anyOf.');
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

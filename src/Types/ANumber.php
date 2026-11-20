@@ -8,8 +8,8 @@ use JetBrains\PhpStorm\Pure;
 class ANumber extends Base
 {
 
-    const FORMAT_FLOAT = 'float';
-    const FORMAT_DOUBLE = 'double';
+    const string FORMAT_FLOAT = 'float';
+    const string FORMAT_DOUBLE = 'double';
 
     private ?float $minValue = null, $maxValue = null;
 
@@ -40,9 +40,8 @@ class ANumber extends Base
 
     /**
      * @param float|null $example
-     *
-     * @return ANumber
      */
+    #[\Override]
     public function withExample(mixed $example): static
     {
 
@@ -51,6 +50,7 @@ class ANumber extends Base
         return $this;
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

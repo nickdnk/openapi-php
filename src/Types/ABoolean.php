@@ -8,6 +8,7 @@ use JetBrains\PhpStorm\Pure;
 class ABoolean extends Base
 {
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

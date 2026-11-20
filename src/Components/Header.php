@@ -7,10 +7,10 @@ use JetBrains\PhpStorm\Pure;
 use JsonSerializable;
 use nickdnk\OpenAPI\Types\Base;
 
-class Header implements JsonSerializable
+readonly class Header implements JsonSerializable
 {
 
-    const LOCATION = 'Location';
+    const string LOCATION = 'Location';
 
     private string $description, $header;
     private Base $value;
@@ -31,6 +31,7 @@ class Header implements JsonSerializable
         return $this->header;
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

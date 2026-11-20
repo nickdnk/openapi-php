@@ -6,7 +6,7 @@ namespace nickdnk\OpenAPI\Components;
 use JetBrains\PhpStorm\Pure;
 use JsonSerializable;
 
-class ExternalDocs implements JsonSerializable
+readonly class ExternalDocs implements JsonSerializable
 {
 
     private ?string $description;
@@ -20,6 +20,7 @@ class ExternalDocs implements JsonSerializable
         $this->description = $description;
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

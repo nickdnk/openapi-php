@@ -6,7 +6,7 @@ namespace nickdnk\OpenAPI\Components;
 use JetBrains\PhpStorm\Pure;
 use JsonSerializable;
 
-class Server implements JsonSerializable
+readonly class Server implements JsonSerializable
 {
 
     private ?array $variables;
@@ -32,6 +32,7 @@ class Server implements JsonSerializable
         $this->variables = $variables;
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

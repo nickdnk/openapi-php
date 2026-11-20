@@ -35,6 +35,7 @@ class OneOf extends Base
         throw new InvalidArgumentException('Index ' . $index . ' not defined on oneOf.');
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

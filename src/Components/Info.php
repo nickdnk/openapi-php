@@ -6,7 +6,7 @@ namespace nickdnk\OpenAPI\Components;
 use JetBrains\PhpStorm\Pure;
 use JsonSerializable;
 
-class Info implements JsonSerializable
+readonly class Info implements JsonSerializable
 {
 
     private ?string $logo, $description, $termsOfService;
@@ -78,6 +78,7 @@ class Info implements JsonSerializable
         return $this->logo;
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

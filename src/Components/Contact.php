@@ -6,7 +6,7 @@ namespace nickdnk\OpenAPI\Components;
 use JetBrains\PhpStorm\Pure;
 use JsonSerializable;
 
-class Contact implements JsonSerializable
+readonly class Contact implements JsonSerializable
 {
 
     private string $url, $name, $email;
@@ -20,6 +20,7 @@ class Contact implements JsonSerializable
         $this->email = $email;
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

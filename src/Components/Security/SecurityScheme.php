@@ -10,21 +10,21 @@ use JsonSerializable;
 class SecurityScheme implements JsonSerializable
 {
 
-    const TYPE_API_KEY         = 'apiKey';
-    const TYPE_HTTP            = 'http';
-    const TYPE_OAUTH_2         = 'oauth2';
-    const TYPE_OPEN_ID_CONNECT = 'openIdConnect';
+    const string TYPE_API_KEY         = 'apiKey';
+    const string TYPE_HTTP            = 'http';
+    const string TYPE_OAUTH_2         = 'oauth2';
+    const string TYPE_OPEN_ID_CONNECT = 'openIdConnect';
 
-    const API_KEY_IN_QUERY  = 'query';
-    const API_KEY_IN_HEADER = 'header';
-    const API_KEY_IN_COOKIE = 'cookie';
+    const string API_KEY_IN_QUERY  = 'query';
+    const string API_KEY_IN_HEADER = 'header';
+    const string API_KEY_IN_COOKIE = 'cookie';
 
-    const SCHEME_WWW_AUTHENTICATE    = 'WWW-Authenticate';
-    const SCHEME_PROXY_AUTHORIZATION = 'Proxy-Authorization';
-    const SCHEME_PROXY_AUTHENTICATE  = 'Proxy-Authenticate';
-    const SCHEME_AUTHORIZATION       = 'Authorization';
+    const string SCHEME_WWW_AUTHENTICATE    = 'WWW-Authenticate';
+    const string SCHEME_PROXY_AUTHORIZATION = 'Proxy-Authorization';
+    const string SCHEME_PROXY_AUTHENTICATE  = 'Proxy-Authenticate';
+    const string SCHEME_AUTHORIZATION       = 'Authorization';
 
-    private string $securityTitle, $type;
+    private readonly string $securityTitle, $type;
 
     /** @var OAuthFlow[]  */
     private array $flows;
@@ -155,6 +155,7 @@ class SecurityScheme implements JsonSerializable
 
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

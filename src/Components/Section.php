@@ -6,7 +6,7 @@ namespace nickdnk\OpenAPI\Components;
 use JetBrains\PhpStorm\Pure;
 use JsonSerializable;
 
-class Section implements JsonSerializable
+readonly class Section implements JsonSerializable
 {
 
     private array $paths;
@@ -52,6 +52,7 @@ class Section implements JsonSerializable
         return $this->paths;
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

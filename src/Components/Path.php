@@ -70,6 +70,7 @@ class Path implements JsonSerializable
 
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

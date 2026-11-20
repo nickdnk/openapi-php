@@ -8,8 +8,8 @@ use JetBrains\PhpStorm\Pure;
 class AnInteger extends Base
 {
 
-    const FORMAT_INT_32 = 'int32';
-    const FORMAT_INT_64 = 'int64';
+    const string FORMAT_INT_32 = 'int32';
+    const string FORMAT_INT_64 = 'int64';
 
     private ?int $minValue = null, $maxValue = null;
 
@@ -38,6 +38,7 @@ class AnInteger extends Base
 
     }
 
+    #[\Override]
     public function withExample(mixed $example): static
     {
 
@@ -46,6 +47,7 @@ class AnInteger extends Base
         return $this;
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

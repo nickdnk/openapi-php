@@ -6,7 +6,7 @@ namespace nickdnk\OpenAPI\Components;
 use JetBrains\PhpStorm\Pure;
 use JsonSerializable;
 
-class License implements JsonSerializable
+readonly class License implements JsonSerializable
 {
 
     private ?string $url;
@@ -20,6 +20,7 @@ class License implements JsonSerializable
         $this->url = $url;
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

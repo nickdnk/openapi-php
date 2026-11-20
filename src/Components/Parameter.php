@@ -10,12 +10,14 @@ use nickdnk\OpenAPI\Types\Base;
 class Parameter implements JsonSerializable
 {
 
-    const TYPE_PATH  = 'path';
-    const TYPE_QUERY = 'query';
+    const string TYPE_PATH   = 'path';
+    const string TYPE_QUERY  = 'query';
+    const string TYPE_HEADER = 'header';
+    const string TYPE_COOKIE = 'cookie';
 
-    private Base $schema;
-    private bool $isRequired;
-    private string $description, $type, $name;
+    private readonly Base $schema;
+    private readonly bool $isRequired;
+    private readonly string $description, $type, $name;
 
     #[Pure]
     private function __construct(string $name, string $type, string $description, bool $isRequired, Base $schema)
@@ -47,6 +49,29 @@ class Parameter implements JsonSerializable
         );
     }
 
+    /**
+     * A request header parameter. Per the OpenAPI specification, header parameters named Accept, Content-Type or
+     * Authorization are ignored by tooling; describe those through the request body or a SecurityScheme instead.
+     */
+    #[Pure]
+    final public static function header(string $name, string $description, Base $schema, bool $isRequired = false): self
+    {
+
+        return new self(
+            $name, Parameter::TYPE_HEADER, $description, $isRequired, $schema
+        );
+    }
+
+    #[Pure]
+    final public static function cookie(string $name, string $description, Base $schema, bool $isRequired = false): self
+    {
+
+        return new self(
+            $name, Parameter::TYPE_COOKIE, $description, $isRequired, $schema
+        );
+    }
+
+    #[\Override]
     public function jsonSerialize(): array
     {
 

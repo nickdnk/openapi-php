@@ -8,14 +8,14 @@ use JetBrains\PhpStorm\Pure;
 class OAuthFlow
 {
 
-    const TYPE_IMPLICIT           = 'implicit';
-    const TYPE_AUTHORIZATION_CODE = 'authorization_code';
-    const TYPE_CLIENT_CREDENTIALS = 'client_credentials';
-    const TYPE_PASSWORD           = 'password';
+    const string TYPE_IMPLICIT           = 'implicit';
+    const string TYPE_AUTHORIZATION_CODE = 'authorization_code';
+    const string TYPE_CLIENT_CREDENTIALS = 'client_credentials';
+    const string TYPE_PASSWORD           = 'password';
 
-    private string $type;
-    private array $scopes;
-    private ?string $tokenUrl, $authorizationUrl, $refreshUrl;
+    private readonly string $type;
+    private readonly array $scopes;
+    private readonly ?string $tokenUrl, $authorizationUrl, $refreshUrl;
 
     /**
      * Provide scopes as [$key => $value], $key being the name of the access level and $value being the description.

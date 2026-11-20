@@ -55,6 +55,7 @@ class AllOf extends Base
 
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

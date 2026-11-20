@@ -73,10 +73,9 @@ class AnArray extends Base
 
     /**
      * @param array|null $example
-     *
-     * @return AnArray
      */
-    final public function withExample($example): static
+    #[\Override]
+    final public function withExample(mixed $example): static
     {
 
         $this->example = $example === null ? Base::DEFAULT_NULL : $example;
@@ -84,6 +83,7 @@ class AnArray extends Base
         return $this;
     }
 
+    #[\Override]
     final public function jsonSerialize(): array
     {
 

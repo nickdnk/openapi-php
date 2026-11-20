@@ -78,27 +78,15 @@ class OpenAPI implements JsonSerializable
      * array to this method (as there is nothing to "override" in that context). Just don't use this method if you don't
      * want security schemas added to all endpoints.
      *
-     * @param RequiredSecurityScheme|RequiredSecurityScheme[]
+     * @param RequiredSecurityScheme|RequiredSecurityScheme[] $securitySchemes
      */
-    final public function addRequiredSecuritySchemes($securitySchemes): void
+    final public function addRequiredSecuritySchemes(RequiredSecurityScheme|array $securitySchemes): void
     {
 
-        if (is_array($securitySchemes)) {
-
-            if (count($securitySchemes) === 0) {
-
-                throw new InvalidArgumentException(
-                    'You cannot pass an empty required security schema array to the root object.'
-                );
-            }
-
-        } elseif (!($securitySchemes instanceof RequiredSecurityScheme)) {
+        if (is_array($securitySchemes) && !$securitySchemes) {
 
             throw new InvalidArgumentException(
-                'Invalid argument passed to addRequiredSecuritySchemes.'
-                . ' Must be an instance of or an array of RequiredSecurityScheme. Received ' . get_class(
-                    $securitySchemes
-                )
+                'You cannot pass an empty required security schema array to the root object.'
             );
 
         }
@@ -106,6 +94,7 @@ class OpenAPI implements JsonSerializable
         $this->requiredSecuritySchemes[] = $securitySchemes;
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 
@@ -132,31 +121,7 @@ class OpenAPI implements JsonSerializable
 
             foreach ($this->requiredSecuritySchemes as $value) {
 
-                if (is_array($value)) {
-
-                    $toAdd = [];
-
-                    foreach ($value as $scheme) {
-
-                        /** @var RequiredSecurityScheme $scheme */
-                        $toAdd[$scheme->getTitle()] = $scheme->getScopes() !== null ? [$scheme->getScopes()] : [];
-
-                    }
-
-                    $return['security'][] = $toAdd;
-
-                } else {
-
-                    /** @var RequiredSecurityScheme $value */
-                    $return['security'][] = $value->getScopes() !== null
-                        ? [
-                            $value->getTitle() => $value->getScopes()
-                        ]
-                        : [
-                            $value->getTitle() => []
-                        ];
-
-                }
+                $return['security'][] = RequiredSecurityScheme::toRequirementObject($value);
 
             }
 

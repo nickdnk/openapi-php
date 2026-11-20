@@ -15,7 +15,7 @@ abstract class Base implements JsonSerializable
      * to actually print out the value, as null is normally skipped entirely. We use
      * this funky notation to avoid ever clashing with an actual string.
      */
-    const DEFAULT_NULL = '!-null-!';
+    const string DEFAULT_NULL = '!-null-!';
 
     private bool|array|null $required = null;
     private ?string $description = null;
@@ -139,6 +139,7 @@ abstract class Base implements JsonSerializable
     }
 
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

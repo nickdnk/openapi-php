@@ -13,14 +13,14 @@ use nickdnk\OpenAPI\Types\Base;
 class Endpoint implements JsonSerializable
 {
 
-    const GET    = 'get';
-    const POST   = 'post';
-    const PUT    = 'put';
-    const DELETE = 'delete';
-    const PATCH  = 'patch';
+    const string GET    = 'get';
+    const string POST   = 'post';
+    const string PUT    = 'put';
+    const string DELETE = 'delete';
+    const string PATCH  = 'patch';
 
-    const CONTENT_TYPE_APPLICATION_JSON                  = 'application/json';
-    const CONTENT_TYPE_APPLICATION_X_WWW_FORM_URLENCODED = 'application/x-www-form-urlencoded';
+    const string CONTENT_TYPE_APPLICATION_JSON                  = 'application/json';
+    const string CONTENT_TYPE_APPLICATION_X_WWW_FORM_URLENCODED = 'application/x-www-form-urlencoded';
 
     /**
      * @var Response[]
@@ -36,12 +36,12 @@ class Endpoint implements JsonSerializable
     private ?array $parameters;
 
     /**
-     * @var string[]|null
+     * @var array<RequiredSecurityScheme|RequiredSecurityScheme[]>|null
      */
     private ?array $requiredSecuritySchemes;
 
     private ?string $tag;
-    private string $httpMethod, $summary, $description;
+    private readonly string $httpMethod, $summary, $description;
     private bool $deprecated;
 
     #[Pure]
@@ -139,9 +139,7 @@ class Endpoint implements JsonSerializable
      *
      * To explicitly remove all requirements from an endpoint simply pass an empty array to this method.
      *
-     * @param RequiredSecurityScheme[]|RequiredSecurityScheme
-     *
-     * @return Endpoint
+     * @param RequiredSecurityScheme[]|RequiredSecurityScheme $securityScheme
      */
     public function withRequiredSecuritySchemes(array|RequiredSecurityScheme $securityScheme): self
     {
@@ -213,6 +211,7 @@ class Endpoint implements JsonSerializable
         return $this->responses;
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 
@@ -247,36 +246,12 @@ class Endpoint implements JsonSerializable
 
             foreach ($this->requiredSecuritySchemes as $value) {
 
-                if (is_array($value)) {
-
-                    if (count($value) === 0) {
-                        // When adding an empty array for "no security", we don't want to add an empty array.
-                        continue;
-                    }
-
-                    $toAdd = [];
-
-                    foreach ($value as $scheme) {
-
-                        /** @var RequiredSecurityScheme $scheme */
-                        $toAdd[$scheme->getTitle()] = $scheme->getScopes() !== null ? [$scheme->getScopes()] : [];
-
-                    }
-
-                    $return['security'][] = $toAdd;
-
-                } else {
-
-                    /** @var RequiredSecurityScheme $value */
-                    $return['security'][] = $value->getScopes() !== null
-                        ? [
-                            $value->getTitle() => $value->getScopes()
-                        ]
-                        : [
-                            $value->getTitle() => []
-                        ];
-
+                if (is_array($value) && !$value) {
+                    // When adding an empty array for "no security", we don't want to add an empty array.
+                    continue;
                 }
+
+                $return['security'][] = RequiredSecurityScheme::toRequirementObject($value);
 
             }
 

@@ -8,11 +8,11 @@ use JetBrains\PhpStorm\Pure;
 class AString extends Base
 {
 
-    const FORMAT_BYTE      = 'byte';
-    const FORMAT_BINARY    = 'binary';
-    const FORMAT_DATE      = 'date';
-    const FORMAT_DATE_TIME = 'date-time';
-    const FORMAT_PASSWORD  = 'password';
+    const string FORMAT_BYTE      = 'byte';
+    const string FORMAT_BINARY    = 'binary';
+    const string FORMAT_DATE      = 'date';
+    const string FORMAT_DATE_TIME = 'date-time';
+    const string FORMAT_PASSWORD  = 'password';
 
     private ?int $maxLength = null, $minLength = null;
     private ?string $pattern = null;
@@ -44,9 +44,8 @@ class AString extends Base
 
     /**
      * @param string|null $example
-     *
-     * @return AString
      */
+    #[\Override]
     public function withExample(mixed $example): static
     {
 
@@ -63,6 +62,7 @@ class AString extends Base
         return $this;
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 

@@ -85,6 +85,7 @@ class AnObject extends Base
      *
      * @return AnObject
      */
+    #[\Override]
     public function withDescription(?string $description, bool $clone = false): static
     {
 
@@ -98,6 +99,7 @@ class AnObject extends Base
      *
      * @return AnObject
      */
+    #[\Override]
     public function withTitleFromClass(string $class): static
     {
 
@@ -223,6 +225,7 @@ class AnObject extends Base
 
     }
 
+    #[\Override]
     public function isRequired(bool|array $required = true): static
     {
 
@@ -285,6 +288,7 @@ class AnObject extends Base
         return $this->properties;
     }
 
+    #[\Override]
     public function jsonSerialize(): array
     {
 
