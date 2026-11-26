@@ -88,6 +88,20 @@ class SecurityRequirementTest extends TestCase
 
     }
 
+    public function testEndpointEmptyRequirementBesideOthersMakesSecurityOptional()
+    {
+
+        $this->assertSame(
+            '[{"Basic":[]},{}]',
+            self::endpointSecurity(
+                self::endpoint()
+                    ->withRequiredSecuritySchemes(RequiredSecurityScheme::forAny('Basic'))
+                    ->withRequiredSecuritySchemes([])
+            )
+        );
+
+    }
+
     public function testRootSingleOAuthRequirement()
     {
 

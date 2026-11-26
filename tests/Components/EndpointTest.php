@@ -3,6 +3,7 @@
 
 namespace nickdnk\OpenAPI\Tests\Components;
 
+use nickdnk\OpenAPI\Components\CodeSample;
 use nickdnk\OpenAPI\Components\Endpoint;
 use PHPUnit\Framework\TestCase;
 
@@ -53,6 +54,33 @@ class EndpointTest extends TestCase
                 )->withRequestBodyFromEntity(RequestExample::class)
                     ->withRequestBodyFromEntity(RequestExample2::class, Endpoint::CONTENT_TYPE_APPLICATION_X_WWW_FORM_URLENCODED)
             )
+        );
+
+    }
+
+    public function testEndpointCodeSamples()
+    {
+
+        $this->assertSame(
+            '[{"lang":"curl","label":"Secret key","source":"curl -X POST https:\/\/example.com"},{"lang":"PHP","source":"<?php"}]',
+            json_encode(
+                Endpoint::post('Code Samples', 'An endpoint with code samples.')
+                    ->withCodeSamples(
+                        new CodeSample('curl', 'curl -X POST https://example.com', 'Secret key'),
+                        new CodeSample('PHP', '<?php')
+                    )
+                    ->jsonSerialize()['x-codeSamples']
+            )
+        );
+
+    }
+
+    public function testEndpointWithoutCodeSamplesHasNoExtension()
+    {
+
+        $this->assertArrayNotHasKey(
+            'x-codeSamples',
+            Endpoint::get('No Samples', 'An endpoint without code samples.')->jsonSerialize()
         );
 
     }

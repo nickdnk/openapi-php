@@ -8,6 +8,15 @@ Requires PHP 8.5 or newer.
 
 ## Changelog
 
+### 0.8.0
+
+- Added: `Endpoint::withCodeSamples()` with the new `CodeSample` value object, emitted as the `x-codeSamples`
+  extension (`lang`, optional `label`, `source`) that Redoc and other renderers show as a tab per sample.
+- Changed: an empty requirement passed to `Endpoint::withRequiredSecuritySchemes([])` beside other requirements now
+  serializes as the empty Security Requirement Object `{}`, which makes the others optional (e.g. HTTP Basic or no
+  authentication: `[{"Basic": []}, {}]`). Alone it still removes security (`security: []`). Previously it was dropped,
+  which made the other requirements mandatory.
+
 ### 0.7.0
 
 - **PHP 8.5 required.**

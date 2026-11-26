@@ -44,6 +44,9 @@ class Endpoint implements JsonSerializable
     private readonly string $httpMethod, $summary, $description;
     private bool $deprecated;
 
+    /** @var CodeSample[] */
+    private array $codeSamples = [];
+
     #[Pure]
     private function __construct(string $httpMethod, string $summary, string $description
     )
@@ -127,6 +130,18 @@ class Endpoint implements JsonSerializable
     {
 
         $this->parameters = $parameter;
+
+        return $this;
+
+    }
+
+    /**
+     * Code samples of the operation, emitted as the `x-codeSamples` extension, in the order given.
+     */
+    public function withCodeSamples(CodeSample ...$codeSamples): self
+    {
+
+        $this->codeSamples = $codeSamples;
 
         return $this;
 
@@ -244,10 +259,21 @@ class Endpoint implements JsonSerializable
 
             $return['security'] = [];
 
+            $hasRequirement = (bool)array_filter(
+                $this->requiredSecuritySchemes,
+                static fn(array|RequiredSecurityScheme $value): bool => !is_array($value) || $value
+            );
+
             foreach ($this->requiredSecuritySchemes as $value) {
 
                 if (is_array($value) && !$value) {
-                    // When adding an empty array for "no security", we don't want to add an empty array.
+                    /*
+                     * Alone, an empty array means no security: `security: []`. Beside other requirements it is the
+                     * empty Security Requirement Object `{}`, which makes them optional.
+                     */
+                    if ($hasRequirement) {
+                        $return['security'][] = new \stdClass();
+                    }
                     continue;
                 }
 
@@ -348,6 +374,12 @@ class Endpoint implements JsonSerializable
         if ($this->parameters) {
 
             $return['parameters'] = $this->parameters;
+
+        }
+
+        if ($this->codeSamples) {
+
+            $return['x-codeSamples'] = $this->codeSamples;
 
         }
 
